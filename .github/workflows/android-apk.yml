@@ -40,9 +40,23 @@ jobs:
         working-directory: source/zz-main
         run: npm run build
 
+      
+      - name: Fix Capacitor config
+        working-directory: source/zz-main
+        run: |
+          rm -f capacitor.config.ts
+          cat > capacitor.config.json <<'EOF'
+          {
+            "appId": "com.primeclash.game",
+            "appName": "Prime Clash",
+            "webDir": "dist"
+          }
+          EOF
+
       - name: Add Android
         working-directory: source/zz-main
         run: npx cap add android
+
 
       - name: Sync Android
         working-directory: source/zz-main
