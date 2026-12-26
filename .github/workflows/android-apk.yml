@@ -34,7 +34,7 @@ jobs:
 
       - name: Install dependencies
         working-directory: source/zz-main
-        run: npm install
+        run: npm install --legacy-peer-deps
 
       - name: Build game
         working-directory: source/zz-main
